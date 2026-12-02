@@ -167,3 +167,50 @@ bindkey "^[OF" end-of-line
 bindkey "^[[3~" delete-char
 bindkey "^H" backward-kill-word
 bindkey "^[[3;5~" kill-word
+
+
+LLAMA_MODEL="Qwen/Qwen2.5-Coder-3B-Instruct-GGUF:Q4_K_M"
+LLAMA_SYS="You are a concise programming assistant. Answer directly with short code examples when helpful."
+
+LLAMA_3B="Qwen/Qwen2.5-Coder-3B-Instruct-GGUF:Q4_K_M"
+LLAMA_7B="Qwen/Qwen2.5-Coder-7B-Instruct-GGUF:Q4_K_M"
+LLAMA_SYS="You are a concise programming assistant. Answer directly with short code examples."
+
+ask() {
+  local model="$LLAMA_3B"
+  local interactive=0
+  local use_glow=0
+
+  while [[ "$1" == -* ]]; do
+    case "$1" in
+      -7|--7b)   model="$LLAMA_7B"; shift ;;
+      -3|--3b)   model="$LLAMA_3B"; shift ;;
+      -i|--chat) interactive=1; shift ;;
+      -g|--glow) use_glow=1; shift ;;
+      *) echo "Usage: ask [-3|-7] [-i] [-g] \"prompt\""; return 1 ;;
+    esac
+  done
+
+  local args=(
+    -hf "$model"
+    --chat-template chatml
+    -t 2 -tb 4 -c 4096 --temp 0.2
+    -sys "$LLAMA_SYS"
+  )
+
+  if (( interactive )); then
+    llama-cli "${args[@]}"
+  elif (( use_glow )); then
+    llama-cli "${args[@]}" -st --simple-io --no-display-prompt -p "$*" 2>/dev/null | glow -s dark -
+  else
+    llama-cli "${args[@]}" -st --simple-io --no-display-prompt -p "$*" 2>/dev/null
+  fi
+}
+
+alias llm-server='llama-server \
+  --models-dir ~/.cache/llama.cpp \
+  --models-max 1 \
+  --host 127.0.0.1 \
+  --port 8080 \
+  --chat-template chatml \
+  -t 2 -tb 4 -c 4096 --temp 0.2'
