@@ -37,3 +37,8 @@ vim.keymap.set("n", "<leader>ld", ":lcd %:p:h<CR>:pwd<CR>", {
 })
 
 vim.keymap.set({ "x" }, "<leader>p", '"_dP', { desc = "Paste without overwriting the default register" })
+
+
+vim.keymap.set("n", "K", function()
+  vim.lsp.buf.hover({ border = "single" })
+end, { desc = "LSP Hover Documentation" })
