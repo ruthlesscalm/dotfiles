@@ -10,6 +10,7 @@ end
 
 return {
     "saghen/blink.cmp",
+    event = { "InsertEnter", "CmdlineEnter" },
     dependencies = {
         "rafamadriz/friendly-snippets",
     },
@@ -62,8 +63,13 @@ return {
         },
         signature = {
             enabled = true,
+            -- trigger = {
+            --     show_on_trigger_character = false,
+            --     show_on_insert = false,
+            --     show_on_insert_on_trigger_character = false,
+            -- },
             window = {
-                border = "rounded",
+                border = "single",
                 show_documentation = false,
             },
         },
