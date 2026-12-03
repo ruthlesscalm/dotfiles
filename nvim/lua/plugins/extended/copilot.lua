@@ -19,7 +19,7 @@ return {
 				auto_trigger = true,
 				keymap = {
 					accept = "<M-y>",
-					next = "<M-.",
+					next = "<M-.>",
 					prev = "<M-,>",
 					dismiss = "<C-]>",
 				},
