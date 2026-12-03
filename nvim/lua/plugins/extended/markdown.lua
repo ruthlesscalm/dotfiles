@@ -18,7 +18,7 @@ return {
         overrides = {
             buftype = {
                 nofile = {
-                    enabled = false,
+                    enabled = true,
                 }
             }
         },
