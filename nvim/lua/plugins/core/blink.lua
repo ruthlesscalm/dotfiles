@@ -1,11 +1,33 @@
+local function toggleCompletion()
+    if vim.g.completion == true then
+        vim.g.completion = false
+        vim.notify("Completion disabled", vim.log.levels.INFO, { title = "Completion" })
+    else
+        vim.g.completion = true
+        vim.notify("Completion enabled", vim.log.levels.INFO, { title = "Completion" })
+    end
+end
+
 return {
     "saghen/blink.cmp",
     dependencies = {
         "rafamadriz/friendly-snippets",
     },
     version = "1.*",
+    init = function()
+        if vim.g.completion == nil then
+            vim.g.completion = true
+        end
+    end,
+    keys = {
+        {
+            "<leader>tl",
+            toggleCompletion,
+            desc = "Toggle completion",
+        },
+    },
     opts = {
-        enabled = function ()
+        enabled = function()
             if vim.g.completion == false or vim.b.completion == false then
                 return false
             end
@@ -21,7 +43,6 @@ return {
                 "scroll_signature_down",
                 "fallback",
             },
-
             ["<C-b>"] = {
                 "scroll_documentation_up",
                 "fallback",
@@ -41,7 +62,6 @@ return {
         },
         signature = {
             enabled = true,
-
             window = {
                 border = "rounded",
                 show_documentation = false,
