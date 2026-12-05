@@ -42,3 +42,50 @@ vim.keymap.set({ "x" }, "<leader>p", '"_dP', { desc = "Paste without overwriting
 vim.keymap.set("n", "K", function()
   vim.lsp.buf.hover({ border = "single" })
 end, { desc = "LSP Hover Documentation" })
+
+vim.keymap.set("n", "<leader>ts", function()
+  if vim.bo.modified then
+    vim.cmd("write")
+  end
+
+  local root_file = vim.fs.find({ "tsconfig.json", "package.json" }, {
+    upward = true,
+    path = vim.api.nvim_buf_get_name(0),
+  })[1]
+  local cwd = root_file and vim.fs.dirname(root_file) or vim.fn.getcwd()
+
+  vim.fn.setqflist({}, " ", { title = "tsc --noEmit", items = {} })
+
+  vim.system({ "npx", "--no-install", "tsc", "--noEmit", "--pretty", "false" }, {
+    cwd = cwd,
+    text = true,
+  }, function(res)
+    vim.schedule(function()
+      local raw = (res.stdout or "") .. "\n" .. (res.stderr or "")
+      local clean = raw:gsub("\27%[[0-9;]*[mK]", "")
+      local items = {}
+
+      for line in clean:gmatch("[^\r\n]+") do
+        local file, lnum, col, msg = line:match("^(.+)%((%d+),(%d+)%):%s*(.+)$")
+        if file then
+          local full_path = vim.fs.normalize(cwd .. "/" .. file)
+          table.insert(items, {
+            filename = full_path,
+            lnum = tonumber(lnum),
+            col = tonumber(col),
+            text = msg,
+          })
+        end
+      end
+
+      if #items > 0 then
+        vim.fn.setqflist({}, " ", { title = "tsc --noEmit", items = items })
+        vim.cmd("copen")
+        vim.notify("tsc found " .. #items .. " error(s)", vim.log.levels.WARN)
+      else
+        vim.cmd("cclose")
+        vim.notify("tsc --noEmit: 0 errors", vim.log.levels.INFO)
+      end
+    end)
+  end)
+end, { desc = "Save and run tsc --noEmit into quickfix" })
