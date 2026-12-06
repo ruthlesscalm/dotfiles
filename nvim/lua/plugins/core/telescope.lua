@@ -15,12 +15,12 @@ return {
     },
 	keys = {
 		{
-			"<leader>tff",
+			"<leader>ff",
 			builtin.find_files,
 			desc = "Find Files",
 		},
 		{
-			"<leader>tfF",
+			"<leader>fF",
 			function()
 				builtin.find_files({
 					hidden = true,
@@ -30,54 +30,54 @@ return {
 			desc = "Find All Files",
 		},
 		{
-			"<leader>tfg",
+			"<leader>f/",
 			builtin.live_grep,
 			desc = "Live Grep",
 		},
 		{
-			"<leader>tfb",
+			"<leader>fb",
 			builtin.buffers,
 			desc = "Buffers",
 		},
 		{
-			"<leader>tfd",
+			"<leader>fd",
 			function()
 				builtin.diagnostics({ bufnr = 0 })
 			end,
 			desc = "diagnostics (Current Buffer)",
 		},
 		{
-			"<leader>tfD",
+			"<leader>fD",
 			builtin.diagnostics,
 			desc = "diagnostics (workspace)",
 		},
 		{
-			"<leader>tfo",
+			"<leader>fo",
 			builtin.oldfiles,
 			desc = "Recent Files",
 		},
 		{
-			"<leader>tgc",
+			"<leader>gc",
 			builtin.git_commits,
 			desc = "Git Commits",
 		},
 		{
-			"<leader>tgs",
+			"<leader>gs",
 			builtin.git_status,
 			desc = "Git telescope Status",
 		},
 		{
-			"<leader>tgf",
+			"<leader>gf",
 			builtin.git_files,
 			desc = "Git Files",
 		},
 		{
-			"<leader>tfr",
+			"<leader>fr",
 			builtin.resume,
 			desc = "Resume last telescope",
 		},
 		{
-			"<leader>tfa",
+			"<leader>fa",
 			builtin.builtin,
 			desc = "Open Builtin",
 		},

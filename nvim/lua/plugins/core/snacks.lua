@@ -87,9 +87,8 @@ return {
 		words = { enabled = true },
 	},
 	keys = {
-		-- Top-level finders
 		{
-			"<leader>fs",
+			"<leader>ss",
 			function()
 				Snacks.picker.smart()
 			end,
@@ -112,35 +111,35 @@ return {
 
 		-- Find
 		{
-			"<leader>ff",
+			"<leader>sf",
 			function()
 				Snacks.picker.files()
 			end,
 			desc = "Find Files",
 		},
 		{
-			"<leader>fg",
+			"<leader>sg",
 			function()
 				Snacks.picker.git_files()
 			end,
 			desc = "Find Git Files",
 		},
 		{
-			"<leader>fb",
+			"<leader>sb",
 			function()
 				Snacks.picker.buffers()
 			end,
 			desc = "Buffers",
 		},
 		{
-			"<leader>fr",
+			"<leader>so",
 			function()
 				Snacks.picker.recent()
 			end,
 			desc = "Recent Files",
 		},
 		{
-			"<leader>fc",
+			"<leader>sc",
 			function()
 				Snacks.picker.files({ cwd = vim.fn.stdpath("config") })
 			end,
@@ -149,7 +148,7 @@ return {
 
 		-- Search
 		{
-			"<leader>sg",
+			"<leader>s/",
 			function()
 				Snacks.picker.grep()
 			end,
@@ -216,7 +215,7 @@ return {
 			desc = "Goto Implementation",
 		},
 		{
-			"<leader>ss",
+			"<leader>sl",
 			function()
 				Snacks.picker.lsp_symbols()
 			end,
@@ -240,7 +239,7 @@ return {
 			mode = { "n", "v" },
 		},
 		{
-			"<leader>fz",
+			"<leader>sz",
 			function()
 				Snacks.picker.zoxide()
 			end,
