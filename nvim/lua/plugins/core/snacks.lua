@@ -80,6 +80,16 @@ return {
 		},
 		picker = {
 			enabled = true,
+            win = {
+                input = {
+                    keys = {
+                        ["<C-j>"] = { "preview_scroll_down", mode = { "i", "n" } },
+                        ["<C-k>"] = { "preview_scroll_up", mode = { "i", "n" } },
+                        ["<C-h>"] = { "preview_scroll_left", mode = { "i", "n" } },
+                        ["<C-l>"] = { "preview_scroll_right", mode = { "i", "n" } },
+                    },
+                },
+            },
 		},
 		bigfile = { enabled = true },
 		quickfile = { enabled = true },
@@ -88,7 +98,7 @@ return {
 	},
 	keys = {
 		{
-			"<leader>ss",
+			"<leader>fs",
 			function()
 				Snacks.picker.smart()
 			end,
@@ -111,35 +121,28 @@ return {
 
 		-- Find
 		{
-			"<leader>sf",
+			"<leader>ff",
 			function()
 				Snacks.picker.files()
 			end,
 			desc = "Find Files",
 		},
 		{
-			"<leader>sg",
-			function()
-				Snacks.picker.git_files()
-			end,
-			desc = "Find Git Files",
-		},
-		{
-			"<leader>sb",
+			"<leader>fb",
 			function()
 				Snacks.picker.buffers()
 			end,
 			desc = "Buffers",
 		},
 		{
-			"<leader>so",
+			"<leader>fo",
 			function()
 				Snacks.picker.recent()
 			end,
 			desc = "Recent Files",
 		},
 		{
-			"<leader>sc",
+			"<leader>fc",
 			function()
 				Snacks.picker.files({ cwd = vim.fn.stdpath("config") })
 			end,
@@ -148,14 +151,14 @@ return {
 
 		-- Search
 		{
-			"<leader>s/",
+			"<leader>fg",
 			function()
 				Snacks.picker.grep()
 			end,
 			desc = "Grep",
 		},
 		{
-			"<leader>sw",
+			"<leader>fw",
 			function()
 				Snacks.picker.grep_word()
 			end,
@@ -163,32 +166,46 @@ return {
 			mode = { "n", "x" },
 		},
 		{
-			"<leader>sd",
+			"<leader>fd",
+			function()
+				Snacks.picker.diagnostics_buffer()
+			end,
+			desc = "Diagnostics (Current Buffer)",
+		},
+		{
+			"<leader>fD",
 			function()
 				Snacks.picker.diagnostics()
 			end,
-			desc = "Diagnostics",
+			desc = "Diagnostics (Workspace)",
 		},
-		{
-			"<leader>sh",
+        {
+			"<leader>fh",
 			function()
 				Snacks.picker.help()
 			end,
 			desc = "Help Pages",
 		},
 		{
-			"<leader>sk",
+			"<leader>fk",
 			function()
 				Snacks.picker.keymaps()
 			end,
 			desc = "Keymaps",
 		},
 		{
-			"<leader>su",
+			"<leader>fu",
 			function()
 				Snacks.picker.undo()
 			end,
 			desc = "Undo History",
+		},
+        {
+			"<leader>fa",
+			function()
+				Snacks.picker()
+			end,
+			desc = "Open All Pickers",
 		},
 
 		-- LSP
@@ -231,6 +248,43 @@ return {
 			desc = "Delete Buffer",
 		},
 		{
+			"<leader>fz",
+			function()
+				Snacks.picker.zoxide()
+			end,
+			desc = "Zoxide Directories",
+		},
+        {
+            "<leader>fr",
+            function()
+                Snacks.picker.resume()
+            end,
+            desc = "Resume Last Picker",
+        },
+
+        -- git
+		{
+			"<leader>gf",
+			function()
+				Snacks.picker.git_files()
+			end,
+			desc = "Find Git Files",
+		},
+        {
+			"<leader>gc",
+			function()
+				Snacks.picker.git_log()
+			end,
+			desc = "Git Commits",
+		},
+		{
+			"<leader>gs",
+			function()
+				Snacks.picker.git_status()
+			end,
+			desc = "Git Status",
+		},
+		{
 			"<leader>gb",
 			function()
 				Snacks.gitbrowse()
@@ -238,12 +292,6 @@ return {
 			desc = "Git Browse",
 			mode = { "n", "v" },
 		},
-		{
-			"<leader>sz",
-			function()
-				Snacks.picker.zoxide()
-			end,
-			desc = "Zoxide Directories",
-		},
+
 	},
 }
