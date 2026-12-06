@@ -1,6 +1,6 @@
 local function set_markdown_highlights()
   -- 1. High-contrast Visual / Select mode
-  vim.api.nvim_set_hl(0, "Visual", { bg = "#3b4261", fg = "#ffffff", bold = true })
+  vim.api.nvim_set_hl(0, "Visual", { bg = "#3b4261",  bold = true })
 
   -- 2. Distinct Headings (Icon + Text + Background Bar)
   local headings = {
