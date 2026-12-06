@@ -3,7 +3,7 @@ return {
     cmd = "GrugFar",
     keys = {
         {
-            "<leader>gr",
+            "<leader>sr",
             function()
                 require("grug-far").open({ prefills = { search = vim.fn.expand("<cword>") } })
             end,
