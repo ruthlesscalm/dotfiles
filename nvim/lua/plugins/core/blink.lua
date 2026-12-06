@@ -59,6 +59,9 @@ return {
         completion = {
             documentation = {
                 auto_show = false,
+                window = {
+                  border = "single"
+                }
             },
         },
         signature = {
