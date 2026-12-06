@@ -6,7 +6,6 @@ return {
 			require("nightfox").setup({
 				integrations = {
 					blink_cmp = true,
-					telescope = true,
 				},
 			})
 			vim.cmd.colorscheme("nightfox")
