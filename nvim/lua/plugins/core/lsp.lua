@@ -48,56 +48,7 @@ return {
 		})
 		vim.lsp.enable("emmet_language_server")
 
-        vim.lsp.config("vtsls", {
-            cmd_env = {
-                NODE_OPTIONS = "--max-old-space-size=8192",
-            },
-            flags = {
-                debounce_text_changes = 200,
-                allow_incremental_sync = true,
-            },
-            settings = {
-                vtsls = {
-                    autoUseWorkspaceTsdk = true,
-                    enableMoveToFileCodeAction = false,
-                    experimental = {
-                        completion = {
-                            enableServerSideFuzzyMatch = true,
-                            entriesLimit = 50,
-                        },
-                    },
-                },
-                typescript = {
-                    tsserver = {
-                        maxTsServerMemory = 8192,
-                        disableAutomaticTypingAcquisition = true,
-                    },
-                    preferences = {
-                        includePackageJsonAutoImports = "off",
-                    },
-                    suggest = {
-                        autoImports = false,
-                        includeCompletionsForImportStatements = false,
-                        includeCompletionsWithSnippetText = false,
-                    },
-                    implementationsCodeLens = {
-                        enabled = false,
-                    },
-                    referencesCodeLens = {
-                        enabled = false,
-                    },
-                    inlayHints = {
-                        parameterNames = { enabled = "none" },
-                        parameterTypes = { enabled = false },
-                        variableTypes = { enabled = false },
-                        propertyDeclarationTypes = { enabled = false },
-                        functionLikeReturnTypes = { enabled = false },
-                        enumMemberValues = { enabled = false },
-                    },
-                },
-            },
-        })
 
-        vim.lsp.enable("vtsls")
+vim.lsp.enable("vtsls")
 	end,
 }
