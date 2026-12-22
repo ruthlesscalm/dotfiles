@@ -214,3 +214,5 @@ alias llm-server='llama-server \
   --port 8080 \
   --chat-template chatml \
   -t 2 -tb 4 -c 4096 --temp 0.2'
+
+export DEBUGINFOD_URLS="https://debuginfod.archlinux.org"
