@@ -5,8 +5,7 @@ vim.keymap.set("n", "<leader>e", "<cmd>Ex<CR>", { desc = "Open File Explorer" })
 -- vim.keymap.set("i", "<C-k>", vim.lsp.buf.signature_help, {desc = "Open signature_help"})
 
 vim.keymap.set({ "n", "x" }, "<leader>c", '"+', { desc = "System clipboard register (+)" })
-vim.keymap.set({ "n", "x" }, "<leader>_", '"_', { desc = "Blackhole register (_)" })
-vim.keymap.set({ "n", "x" }, "<leader>q", '"_', { desc = "Blackhole register (_)" })
+vim.keymap.set({ "n", "x" }, "<leader>d", '"_', { desc = "Blackhole register (_)" })
 
 vim.keymap.set("n", "<leader>bd", "<cmd>bp | bd #<CR>", { desc = "Delete Current buffer" })
 
@@ -35,8 +34,6 @@ vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Open language defini
 vim.keymap.set("n", "<leader>ld", ":lcd %:p:h<CR>:pwd<CR>", {
 	desc = "Set cwd to current directory",
 })
-
-vim.keymap.set({ "x" }, "<leader>p", '"_dP', { desc = "Paste without overwriting the default register" })
 
 
 vim.keymap.set("n", "K", function()

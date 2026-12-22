@@ -240,6 +240,13 @@ return {
 		},
 
 		-- Utilities
+        {
+            "<leader>r",
+            function ()
+                Snacks.picker.registers()
+            end,
+            desc = "Registers"
+        },
 		{
 			"<leader>bd",
 			function()
